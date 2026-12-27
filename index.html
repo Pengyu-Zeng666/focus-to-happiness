@@ -49,16 +49,6 @@ header .wrap{
   font-weight:700; font-size:19px; color:var(--ink);
   letter-spacing:-.3px; white-space:nowrap;
 }
-.degree-chip{
-  font-family:var(--sans); font-size:11px; font-weight:600;
-  letter-spacing:.04em;
-  color:var(--accent-ink); background:var(--accent-soft);
-  border:1px solid var(--faint);
-  padding:2px 9px; border-radius:999px; white-space:nowrap;
-}
-.degree-chip.lg{
-  font-size:12.5px; padding:4px 13px;
-}
 nav{display:flex; gap:10px; align-items:center}
 
 /* Segmented section switcher */
@@ -188,6 +178,20 @@ nav{display:flex; gap:10px; align-items:center}
 .pub-venue{
   color:var(--accent-ink); font-weight:500;
 }
+.pub-item .pub-actions{margin-top:12px}
+.pub-venue i{font-style:italic}
+.pub-index{font-family:var(--sans); font-size:12px; color:var(--gold); margin-top:4px}
+.pub-note{font-size:13px; color:var(--muted); margin:0 0 16px}
+.pub-group-label{
+  font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px;
+  color:var(--muted); margin:32px 0 16px;
+}
+.pub-note + .pub-group-label{margin-top:0}
+.cv-entry-head{display:flex; justify-content:space-between; align-items:baseline; gap:20px}
+.cv-entry-date{flex:none; font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums}
+.cv-line{margin-bottom:10px}
+.pub-item .btn-pdf{font-size:12px; padding:5px 14px}
+.pub-item .doi{font-size:12px}
 
 /* Dissertation Styles (from original) */
 .diss-hero{
@@ -277,7 +281,6 @@ nav{display:flex; gap:10px; align-items:center}
   }
   nav{display:contents}
   .logo{grid-column:1; grid-row:1; font-size:17px; gap:7px}
-  .degree-chip{font-size:10px; padding:2px 7px}
   .lang-dropdown{grid-column:2; grid-row:1; justify-self:end}
   .seg{grid-column:1 / -1; grid-row:2; width:100%}
   .seg button{flex:1; padding:8px 6px}
@@ -573,7 +576,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
 <header>
   <div class="wrap">
     <div class="logo">
-      <span id="logo-name">Peng-Yu Zeng</span><span class="degree-chip" id="logo-degree">Ph.D.</span>
+      <span id="logo-name">Peng-Yu Zeng</span>
     </div>
     <nav>
       <div class="seg">
@@ -598,7 +601,6 @@ details.takeaway summary::-webkit-details-marker{display:none}
     <div class="cv-header">
       <div class="cv-name-row">
         <div class="cv-name" id="cv-name">Peng-Yu Zeng</div>
-        <span class="degree-chip lg" id="cv-degree">Ph.D.</span>
       </div>
       <div class="cv-subtitle" id="cv-dept">Ph.D. in Psychology, National Taiwan University (2026)</div>
       <div class="cv-role" id="cv-role">Co-founder, PSYbyPSY</div>
@@ -629,32 +631,28 @@ details.takeaway summary::-webkit-details-marker{display:none}
         <div class="cv-entry-title" id="edu-phd-title">Ph.D. in Psychology</div>
         <div class="cv-entry-meta" id="edu-phd-uni">National Taiwan University, Taipei, Taiwan, 2026</div>
         <div class="cv-entry-desc" id="edu-phd-diss"><strong id="diss-label">Dissertation:</strong> <span id="diss-title-text">From Focus to Happiness: Exploring Psychological Mechanisms, Personal Practice, and Interpersonal Influence</span></div>
+        <div class="cv-entry-desc" id="edu-phd-focus"><strong id="phd-focus-label"></strong> <span id="phd-focus-text"></span></div>
         <div class="cv-entry-desc" id="edu-phd-advisor"><strong id="advisor-label">Advisor:</strong> <span id="advisor-name">Su-Ling Yeh, Ph.D.</span></div>
       </div>
       <div class="cv-entry">
         <div class="cv-entry-title" id="edu-bs-title">B.S. in Psychology and Chemical Engineering (Double Major)</div>
         <div class="cv-entry-meta" id="edu-bs-uni">Chung Yuan Christian University, Taoyuan, Taiwan, 2021</div>
+        <div class="cv-entry-desc"><strong id="bs-thesis-label"></strong> <span id="bs-thesis-text"></span></div>
+        <div class="cv-entry-desc"><strong id="bs-focus-label"></strong> <span id="bs-focus-text"></span></div>
+        <div class="cv-entry-desc"><strong id="bs-advisor-label"></strong> <span id="bs-advisor-name"></span></div>
       </div>
     </div>
 
     <div class="cv-section">
       <div class="cv-section-title" id="pub-title">Publications</div>
 
-      <div class="cv-entry" style="margin-bottom:8px">
-        <div style="font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin-bottom:16px" id="pub-journal-label">Peer-Reviewed Journal Articles (9)</div>
-      </div>
-
+      <p class="pub-note" id="pub-note"></p>
+      <div class="pub-group-label" id="pub-journal-label"></div>
       <div id="publications-list"></div>
-
-      <div class="cv-entry" style="margin:32px 0 8px">
-        <div style="font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin-bottom:16px" id="pub-conf-label">Conference Paper (1)</div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-title">Can talking to AI chatbots help when you're feeling down? Examining the role of perceived empathy</div>
-        <div class="pub-authors"><b>Zeng, P.-Y.</b>, Hou, C.-A., Pan, C.-H., Liu, Y.-C., Liu, T., Chiu, T.-W., & Yeh, S.-L.</div>
-        <div class="pub-venue">IEEE RO-MAN, 2026</div>
-      </div>
+      <div class="pub-group-label" id="pub-conf-label"></div>
+      <div id="conference-papers-list"></div>
+      <div class="pub-group-label" id="pub-other-label"></div>
+      <div id="other-papers-list"></div>
     </div>
 
     <div class="cv-section">
@@ -663,13 +661,28 @@ details.takeaway summary::-webkit-details-marker{display:none}
     </div>
 
     <div class="cv-section">
-      <div class="cv-section-title" id="awards-title">Grants, Fellowships, and Awards</div>
+      <div class="cv-section-title" id="projects-title">Research Projects</div>
+      <div id="projects-list"></div>
+    </div>
+
+    <div class="cv-section">
+      <div class="cv-section-title" id="skills-title">Research Methods and Skills</div>
+      <div id="skills-list"></div>
+    </div>
+
+    <div class="cv-section">
+      <div class="cv-section-title" id="teaching-title">Teaching</div>
+      <div id="teaching-list"></div>
+    </div>
+
+    <div class="cv-section">
+      <div class="cv-section-title" id="awards-title">Scholarships and Awards</div>
       <div id="awards-list"></div>
     </div>
 
     <div class="cv-section">
-      <div class="cv-section-title" id="entrepreneurship-title">Research Translation & Entrepreneurship</div>
-      <div id="entrepreneurship-list"></div>
+      <div class="cv-section-title" id="service-title">Community Engagement</div>
+      <div id="service-list"></div>
     </div>
   </div>
 </main>
@@ -690,7 +703,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
     <div class="stats">
       <div class="stat"><b>3</b><span>Chapters</span></div>
       <div class="stat"><b>6</b><span>Studies</span></div>
-      <div class="stat"><b>9</b><span>Journal Articles</span></div>
+      <div class="stat"><b>8</b><span>Journal Articles</span></div>
       <div class="stat"><b>1</b><span>Conference Paper</span></div>
     </div>
     <p class="hero-thesis"><a class="btn-pdf" data-local-pdf href="viewer.html?file=thesis.pdf&amp;title=Full Dissertation">Read the Full Dissertation (PDF)</a></p>
@@ -964,7 +977,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
     <h2>List of Publications</h2>
 
     <div class="pub-group">
-      <h3>Journal Articles (9)</h3>
+      <h3>Journal Articles (8) and Preprint (1)</h3>
       <div class="pubs">
 
         <article class="pub" id="pub-1">
@@ -983,7 +996,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
           <span class="pub-no">02</span>
           <p class="pub-meta"><span>Journal of Environmental Psychology · 2026</span><span class="dtag">Dissertation · Study 3</span></p>
           <h4>Nurturing well-being through nature-based intervention: The mediating role of mindfulness state</h4>
-          <p class="authors"><b>Zeng, P.Y.</b>, Yeh, M.S., &amp; Yeh, S.L.*</p>
+          <p class="authors"><b>Zeng, P.Y.</b>, Yeh, M.H., &amp; Yeh, S.L.*</p>
           <p class="summary">Two studies combining experience sampling with the day reconstruction method show that a nature-based intervention raises happiness, lowers stress, and increases both autonomous motivation and connectedness to nature — and, crucially, that mindfulness state is the key mechanism carrying nature's benefit to well-being.</p>
           <div class="pub-actions">
             <a class="btn-pdf" data-local-pdf href="viewer.html?file=papers/02.pdf&amp;title=J. Environmental Psychology (2026)">Read PDF</a>
@@ -1054,7 +1067,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
         <article class="pub" id="pub-8">
           <span class="pub-no">08</span>
           <p class="pub-meta"><span>Research in Applied Psychology · 2024</span></p>
-          <h4>Precision nudging: A customer-oriented approach to business applications <em>(in Chinese)</em></h4>
+          <h4>Precision nudge: Customer-centric business applications <em>(in Chinese)</em></h4>
           <p class="authors">Huang, C.W., <b>Zeng, P.Y.</b>, &amp; Yeh, S.L.*</p>
           <p class="summary">A systematic review of nudge applications in government, business, and finance, extended to how personality traits and emotions shape a nudge's effectiveness. The paper proposes a "precision nudging" framework that matches the form and strength of a nudge to its purpose and its audience.</p>
           <div class="pub-actions">
@@ -1145,7 +1158,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
     <div class="stats">
       <div class="stat"><b>3</b><span>章節</span></div>
       <div class="stat"><b>6</b><span>研究</span></div>
-      <div class="stat"><b>9</b><span>期刊發表</span></div>
+      <div class="stat"><b>8</b><span>期刊發表</span></div>
       <div class="stat"><b>1</b><span>會議論文</span></div>
     </div>
     <p class="hero-thesis"><a class="btn-pdf" data-local-pdf href="viewer.html?file=thesis.pdf&amp;title=博士論文全文">博士論文全文 PDF</a></p>
@@ -1420,7 +1433,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
     <h2>發表論文清單</h2>
 
     <div class="pub-group">
-      <h3>期刊發表（9 篇）</h3>
+      <h3>期刊發表（8 篇）與預印本（1 篇）</h3>
       <div class="pubs">
 
         <article class="pub" id="pub-1-zh">
@@ -1439,7 +1452,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
           <span class="pub-no">02</span>
           <p class="pub-meta"><span>Journal of Environmental Psychology · 2026</span><span class="dtag">博士論文 研究三</span></p>
           <h4>Nurturing well-being through nature-based intervention: The mediating role of mindfulness state</h4>
-          <p class="authors"><b>Zeng, P.Y.</b>, Yeh, M.S., &amp; Yeh, S.L.*</p>
+          <p class="authors"><b>Zeng, P.Y.</b>, Yeh, M.H., &amp; Yeh, S.L.*</p>
           <p class="summary">結合經驗取樣法與日重建法的兩個研究顯示：自然介入能提升快樂、降低壓力，並增進自主動機與自然連結感；更重要的是，「正念狀態」是自然介入促進幸福感的關鍵中介機制。</p>
           <div class="pub-actions">
             <a class="btn-pdf" data-local-pdf href="viewer.html?file=papers/02.pdf&amp;title=J. Environmental Psychology（2026）">閱讀 PDF</a>
@@ -1601,7 +1614,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
     <div class="stats">
       <div class="stat"><b>3</b><span>章节</span></div>
       <div class="stat"><b>6</b><span>研究</span></div>
-      <div class="stat"><b>9</b><span>期刊发表</span></div>
+      <div class="stat"><b>8</b><span>期刊发表</span></div>
       <div class="stat"><b>1</b><span>会议论文</span></div>
     </div>
     <p class="hero-thesis"><a class="btn-pdf" data-local-pdf href="viewer.html?file=thesis.pdf&amp;title=博士论文全文">博士论文全文 PDF</a></p>
@@ -1876,7 +1889,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
     <h2>发表论文清单</h2>
 
     <div class="pub-group">
-      <h3>期刊发表（9 篇）</h3>
+      <h3>期刊发表（8 篇）与预印本（1 篇）</h3>
       <div class="pubs">
 
         <article class="pub" id="pub-1-cn">
@@ -1895,7 +1908,7 @@ details.takeaway summary::-webkit-details-marker{display:none}
           <span class="pub-no">02</span>
           <p class="pub-meta"><span>Journal of Environmental Psychology · 2026</span><span class="dtag">博士论文 研究三</span></p>
           <h4>Nurturing well-being through nature-based intervention: The mediating role of mindfulness state</h4>
-          <p class="authors"><b>Zeng, P.Y.</b>, Yeh, M.S., &amp; Yeh, S.L.*</p>
+          <p class="authors"><b>Zeng, P.Y.</b>, Yeh, M.H., &amp; Yeh, S.L.*</p>
           <p class="summary">结合经验采样法与日重建法的两个研究显示：自然介入能提升快乐、降低压力，并增进自主动机与自然链接感；更重要的是，「正念状态」是自然介入促进幸福感的关键中介机制。</p>
           <div class="pub-actions">
             <a class="btn-pdf" data-local-pdf href="viewer.html?file=papers/02.pdf&amp;title=J. Environmental Psychology（2026）">阅读 PDF</a>
@@ -2045,49 +2058,98 @@ details.takeaway summary::-webkit-details-marker{display:none}
 </main>
 
 <script>
+const journalArticles = [
+  {"authors": "Zeng, P.-Y., Chang, K.-Y., Lin, K.-Y., & Yeh, S.-L.*", "title": "How generative AI reshapes gratitude interventions: Benefits and risks", "venue": "<i>Computers in Human Behavior: Artificial Humans, 9</i>, Article 100333 (2026)", "doi": "10.1016/j.chbah.2026.100333", "pdf": "papers/01.pdf", "pdfTitle": "CHB: Artificial Humans (2026)", "index": {"en": "ESCI | New companion journal; parent journal Computers in Human Behavior: IF = 12.2, CAS Psychology Zone 1 Top", "zh": "ESCI | 新子刊；母刊 Computers in Human Behavior：IF = 12.2，中國科學院心理學 1 區 Top", "zh-cn": "ESCI | 新子刊；母刊 Computers in Human Behavior：IF = 12.2，中科院心理学 1 区 Top"}},
+  {"authors": "Zeng, P.-Y., Hsieh, T.-Y., & Yeh, S.-L.*", "title": "Nudging toward long-term gains: Differential impacts of combined nudge strategies across age cohorts", "venue": "<i>Journal of Behavioral and Experimental Economics, 123</i>, Article 102598 (2026)", "doi": "10.1016/j.socec.2026.102598", "pdf": "papers/03.pdf", "pdfTitle": "J. Behavioral and Experimental Economics (2026)", "index": {"en": "SSCI | IF = 1.5 | CAS Economics Zone 3", "zh": "SSCI | IF = 1.5 | 中國科學院經濟學 3 區", "zh-cn": "SSCI | IF = 1.5 | 中科院经济学 3 区"}},
+  {"authors": "Zeng, P.-Y., Yeh, M.-H., & Yeh, S.-L.*", "title": "Nurturing well-being through nature-based intervention: The mediating role of mindfulness state", "venue": "<i>Journal of Environmental Psychology, 110</i>, Article 102849 (2026)", "doi": "10.1016/j.jenvp.2025.102849", "pdf": "papers/02.pdf", "pdfTitle": "J. Environmental Psychology (2026)", "index": {"en": "SSCI | IF = 7.3 | CAS Psychology Zone 1 Top", "zh": "SSCI | IF = 7.3 | 中國科學院心理學 1 區 Top", "zh-cn": "SSCI | IF = 7.3 | 中科院心理学 1 区 Top"}},
+  {"authors": "Zeng, P.-Y., & Yeh, S.-L.*", "title": "Exploring semantic expression disparities in intragenerational and intergenerational communication: A novel perspective on socioemotional selectivity theory", "venue": "<i>Psychology and Aging, 40</i>(3), 308–317 (2025)", "doi": "10.1037/pag0000877", "pdf": "papers/04.pdf", "pdfTitle": "Psychology and Aging (2025)", "index": {"en": "SSCI | IF = 3.6 | CAS Psychology Zone 1 Top (at acceptance, 2024 edition)", "zh": "SSCI | IF = 3.6 | 中國科學院心理學 1 區 Top（接受時，2024 版）", "zh-cn": "SSCI | IF = 3.6 | 中科院心理学 1 区 Top（接受时，2024 版）"}},
+  {"authors": "Zeng, P.-Y., & Yeh, S.-L.*", "title": "Embracing momentary focus for elevated happiness: The moderating effects of external motivation and trait mindfulness", "venue": "<i>Mindfulness, 16</i>(4), 933–943 (2025)", "doi": "10.1007/s12671-025-02534-7", "pdf": "papers/05.pdf", "pdfTitle": "Mindfulness (2025)", "index": {"en": "SSCI | IF = 4.1 | CAS Psychology Zone 2", "zh": "SSCI | IF = 4.1 | 中國科學院心理學 2 區", "zh-cn": "SSCI | IF = 4.1 | 中科院心理学 2 区"}},
+  {"authors": "Zeng, P.-Y., Wu, S.-H., Li, T.-V., & Yeh, S.-L.*", "title": "Fostering intergenerational understanding: Roles of intrapersonal and interpersonal mindfulness in communication", "venue": "<i>Current Psychology, 44</i>(11), 11076–11089 (2025)", "doi": "10.1007/s12144-025-07849-1", "pdf": "papers/06.pdf", "pdfTitle": "Current Psychology (2025)", "index": {"en": "SSCI | IF = 2.7 | CAS Psychology Zone 3", "zh": "SSCI | IF = 2.7 | 中國科學院心理學 3 區", "zh-cn": "SSCI | IF = 2.7 | 中科院心理学 3 区"}},
+  {"authors": "Tsai, C.-C., Chen, L.-Y., Huang, C.-W., Zeng, P.-Y., & Yeh, S.-L.*", "title": "Psychological dynamics of unit-linked insurance product decision-making: A cognitive model", "venue": "<i>Cogent Economics & Finance, 12</i>(1), Article 2422966 (2024)", "doi": "10.1080/23322039.2024.2422966", "pdf": "papers/09.pdf", "pdfTitle": "Cogent Economics & Finance (2024)", "index": {"en": "ESCI | IF = 2.6 | CAS Economics Zone 3", "zh": "ESCI | IF = 2.6 | 中國科學院經濟學 3 區", "zh-cn": "ESCI | IF = 2.6 | 中科院经济学 3 区"}},
+  {"authors": "Huang, C.-W., Zeng, P.-Y., & Yeh, S.-L.*", "title": "Precision nudge: Customer-centric business applications", "venue": "<i>Research in Applied Psychology, 81</i>, 1–44 (2024)", "doi": "10.53106/156092512024120081001", "pdf": "papers/08.pdf", "pdfTitle": "Research in Applied Psychology (2024)", "index": {"en": "TSSCI", "zh": "TSSCI", "zh-cn": "TSSCI"}}
+];
+
+const conferencePapers = [
+  {"authors": "Zeng, P.-Y., Hou, C.-A., Pan, C.-H., Liu, Y.-C., Liu, T., Chiu, T.-W., & Yeh, S.-L.*", "title": "Can talking to AI chatbots help when you’re feeling down? Examining the role of perceived empathy", "venue": "<i>Proceedings of the IEEE International Conference on Robot and Human Interactive Communication (RO-MAN 2026)</i>. IEEE. [Full paper, peer-reviewed]", "doi": "", "pdf": "", "pdfTitle": ""}
+];
+
+const otherPapers = [
+  {"authors": "Zeng, P.-Y., Hou, C.-A., Pan, C.-H., Liu, Y.-C., Liu, Z.-B., Chiu, T.-W., & Yeh, S.-L.*", "title": "Can AI chatbots facilitate emotion regulation? Cognitive reappraisal and perceived empathy in human–chatbot conversations", "venue": "<i>Computers in Human Behavior</i> (under review, 2026)", "doi": "", "pdf": "", "pdfTitle": "", "index": {"en": "SSCI | IF = 12.2 | CAS Psychology Zone 1 Top", "zh": "SSCI | IF = 12.2 | 中國科學院心理學 1 區 Top", "zh-cn": "SSCI | IF = 12.2 | 中科院心理学 1 区 Top"}},
+  {"authors": "Zeng, P.-Y., Liu, H.-Y., Chen, L.-Y., & Yeh, S.-L.*", "title": "Emotional impact on investment and insurance preferences in unit-linked insurance plans", "venue": "Research Square [Preprint] (2024)", "doi": "10.21203/rs.3.rs-4733981/v1", "pdf": "papers/07.pdf", "pdfTitle": "Research Square Preprint (2024)"}
+];
+
 const conferencePresentations = [
-  {en:"Autonomous thoughts, happier minds: Motivational content in mind wandering. Poster presented at the 2026 Asia-Pacific Psychological Association, Tainan, Taiwan. (2026)", zh:"自主思緒，更快樂的心靈：心理漂浮中的動機內容。海報發表於2026亞太心理學協會年會，台南，台灣。(2026)", 'zh-cn':"自主思绪，更快乐的心灵：心理漂浮中的动机内容。海报发表于2026亚太心理学协会年会，台南，台湾。(2026)"},
-  {en:"Mindfulness facilitates bodily synchrony in intergenerational communication. Poster presented at the 64th Annual Conference of the Taiwanese Psychological Association, Taipei, Taiwan. (2025)", zh:"正念促進跨世代溝通中的身體同步性。海報發表於臺灣心理學會第64屆年會，台北，台灣。(2025)", 'zh-cn':"正念促进跨世代沟通中的身体同步性。海报发表于台湾心理学会第64届年会，台北，台湾。(2025)"},
-  {en:"Applications of chatbots in gratitude interventions. Poster presented at the 64th Annual Conference of the Taiwanese Psychological Association, Taipei, Taiwan. (2025)", zh:"聊天機器人在感恩介入中的應用。海報發表於臺灣心理學會第64屆年會，台北，台灣。(2025)", 'zh-cn':"聊天机器人在感恩干预中的应用。海报发表于台湾心理学会第64届年会，台北，台湾。(2025)"},
-  {en:"Effects of similarity-based identification on the human–AI interaction experience. Poster presented at the 64th Annual Conference of the Taiwanese Psychological Association, Taipei, Taiwan. (2025)", zh:"相似性基礎認同對人類–AI互動體驗的影響。海報發表於臺灣心理學會第64屆年會，台北，台灣。(2025)", 'zh-cn':"相似性基础认同对人类–AI互动体验的影响。海报发表于台湾心理学会第64届年会，台北，台湾。(2025)"},
-  {en:"Nurturing well-being through nature engagement: Insights from an experience sampling study. Poster presented at the 33rd International Congress of Psychology (ICP 2024), Prague, Czech Republic. (2024)", zh:"透過自然參與培養幸福感：經驗取樣研究的洞見。海報發表於第33屆國際心理學大會，布拉格，捷克。(2024)", 'zh-cn':"透过自然参与培养幸福感：经验取样研究的洞见。海报发表于第33届国际心理学大会，布拉格，捷克。(2024)"},
-  {en:"Fostering intergenerational understanding: Roles of intrapersonal and interpersonal mindfulness in communication. Poster presented at the 63rd Annual Conference of the Taiwanese Psychological Association, Taipei, Taiwan. (2024)", zh:"培養跨世代理解：個人內正念與人際正念在溝通中的角色。海報發表於臺灣心理學會第63屆年會，台北，台灣。(2024)", 'zh-cn':"培养跨世代理解：个人内正念与人际正念在沟通中的角色。海报发表于台湾心理学会第63届年会，台北，台湾。(2024)"}
+  {"authors": "Zeng, P.-Y., & Yeh, S.-L. (2026).", "title": "Autonomous thoughts, happier minds: Motivational content in mind wandering", "venue": "Poster presented at the 2026 Asia-Pacific Psychological Association, Tainan, Taiwan."},
+  {"authors": "Zeng, P.-Y., Li, H.-Y., Fujiwara, K., & Yeh, S.-L. (2025).", "title": "Mindfulness facilitates bodily synchrony in intergenerational communication", "venue": "Poster presented at the 64th Annual Conference of the Taiwanese Psychological Association, Taipei, Taiwan."},
+  {"authors": "Zeng, P.-Y., Chang, K.-Y., Lin, K.-Y., & Yeh, S.-L. (2025).", "title": "Applications of chatbots in gratitude interventions", "venue": "Poster presented at the 64th Annual Conference of the Taiwanese Psychological Association, Taipei, Taiwan."},
+  {"authors": "Zeng, P.-Y., Pan, C.-H., Hou, C.-A., Liu, Y.-C., Yang, C.-L., Liu, C.-P., Chiu, T.-W., & Yeh, S.-L. (2025).", "title": "Effects of similarity-based identification on the human–AI interaction experience", "venue": "Poster presented at the 64th Annual Conference of the Taiwanese Psychological Association, Taipei, Taiwan."},
+  {"authors": "Zeng, P.-Y., Yeh, M.-H., & Yeh, S.-L. (2024).", "title": "Nurturing well-being through nature engagement: Insights from an experience sampling study", "venue": "Poster presented at the 33rd International Congress of Psychology (ICP 2024), Prague, Czech Republic."},
+  {"authors": "Zeng, P.-Y., Wu, S.-H., Li, T.-V., & Yeh, S.-L. (2024).", "title": "Fostering intergenerational understanding: Roles of intrapersonal and interpersonal mindfulness in communication", "venue": "Poster presented at the 63rd Annual Conference of the Taiwanese Psychological Association, Taipei, Taiwan."}
+];
+
+const projects = [
+  {"date": {"en": "2024–2027", "zh": "2024–2027", "zh-cn": "2024–2027"}, "title": {"en": "NSTC Research Project (NSTC 113-2410-H-002-252-MY3), Core Researcher", "zh": "國科會專題研究計畫（NSTC 113-2410-H-002-252-MY3），研究骨幹", "zh-cn": "国科会专题研究计划（NSTC 113-2410-H-002-252-MY3），科研骨干"}, "text": {"en": "Exploring Mindful Awareness, Human-Machine Interaction, and Human Uniqueness in the Age of AI. Principal Investigator: Su-Ling Yeh", "zh": "《探討AI時代的專注覺察、人機互動與人類獨特性》，主持人：葉素玲", "zh-cn": "《探讨AI时代的专注觉察、人机互动与人类独特性》，负责人：叶素玲"}},
+  {"date": {"en": "2021–2024", "zh": "2021–2024", "zh-cn": "2021–2024"}, "title": {"en": "MOST Research Project (MOST 110-2410-H-002-130-MY3), Core Researcher", "zh": "科技部專題研究計畫（MOST 110-2410-H-002-130-MY3），研究骨幹", "zh-cn": "科技部专题研究计划（MOST 110-2410-H-002-130-MY3），科研骨干"}, "text": {"en": "Age differences in communication styles: Assisting elderly with new technology. Principal Investigator: Su-Ling Yeh", "zh": "《溝通型態的年齡差異：以新科技來嘗試協助長者》，主持人：葉素玲", "zh-cn": "《沟通型态的年龄差异：以新科技来尝试协助长者》，负责人：叶素玲"}},
+  {"date": {"en": "2025", "zh": "2025", "zh-cn": "2025"}, "title": {"en": "Industry–Academia Collaboration with Delta Electronics, Core Researcher", "zh": "與台達電子產學合作，研究骨幹", "zh-cn": "与台达电子（Delta Electronics）产学合作，科研骨干"}, "text": {"en": "Contributed to the development of a conversational AI chatbot, applying psychological principles of human–AI interaction to product design.", "zh": "參與開發對話式AI聊天機器人，將人機互動的心理學原理應用於產品設計。", "zh-cn": "参与开发对话式AI聊天机器人，将人机交互的心理学原理应用于产品设计。"}},
+  {"date": {"en": "2023–2024", "zh": "2023–2024", "zh-cn": "2023–2024"}, "title": {"en": "Industry–Academia Collaboration with Cathay Life Insurance, Core Researcher", "zh": "與國泰人壽產學合作，研究骨幹", "zh-cn": "与国泰人寿（Cathay Life Insurance）产学合作，科研骨干"}, "text": {"en": "Investigated the psychological mechanisms of insurance marketing to inform customer-centric marketing strategies grounded in behavioral science.", "zh": "研究保險行銷中的心理機制，為以客戶為中心、基於行為科學的行銷策略提供依據。", "zh-cn": "研究保险营销中的心理机制，为以客户为中心、基于行为科学的营销策略提供依据。"}}
+];
+
+const skills = [
+  {"label": {"en": "Research design", "zh": "研究設計", "zh-cn": "研究设计"}, "text": {"en": "reaction-time experiments, experience sampling, longitudinal designs, questionnaire surveys, semi-structured interviews", "zh": "反應時間實驗設計、經驗取樣法、縱貫研究設計、問卷調查、半結構式訪談", "zh-cn": "反应时间实验设计、经验取样法、纵向研究设计、问卷调查、半结构式访谈"}},
+  {"label": {"en": "Data collection", "zh": "資料蒐集", "zh-cn": "数据采集"}, "text": {"en": "eye tracking, physiological measurement (heart rate, respiration, etc.), facial expression analysis, bodily synchrony analysis", "zh": "眼動追蹤、生理測量（心率、呼吸等）、臉部表情分析、肢體同步性分析", "zh-cn": "眼动追踪、生理测量（心率、呼吸等）、面部表情分析、肢体同步性分析"}},
+  {"label": {"en": "Statistical analysis", "zh": "統計分析", "zh-cn": "统计分析"}, "text": {"en": "linear mixed-effects models (R, Mplus), structural equation modeling, lens model, machine learning (Python)", "zh": "線性混合效果模型（R、Mplus）、結構方程模型、透鏡模型（Lens model）、機器學習（Python）", "zh-cn": "线性混合效应模型（R、Mplus）、结构方程模型、透镜模型（Lens model）、机器学习（Python）"}},
+  {"label": {"en": "Text and qualitative analysis", "zh": "文本與質性分析", "zh-cn": "文本与质性分析"}, "text": {"en": "content analysis, thematic analysis, LIWC text analysis", "zh": "內容分析、主題分析、LIWC文本分析", "zh-cn": "内容分析、主题分析、LIWC文本分析"}},
+  {"label": {"en": "AI psychology methods", "zh": "AI心理學方法", "zh-cn": "AI心理学方法"}, "text": {"en": "simulation of human behavior with large language models, activation vector injection and monitoring", "zh": "基於大型語言模型的人類行為模擬、激活向量注入與監控", "zh-cn": "基于大语言模型的人类行为模拟、激活向量注入与监控"}},
+  {"label": {"en": "System development", "zh": "系統開發", "zh-cn": "系统开发"}, "text": {"en": "LLM API integration, design and experimental deployment of conversational AI chatbots, AI-assisted programming, website and app development", "zh": "大型語言模型API串接、對話式AI聊天機器人的設計與實驗部署、AI輔助程式設計、網站與App開發", "zh-cn": "大语言模型API串接、对话式AI聊天机器人的设计与实验部署、AI辅助编程、网站与APP开发"}}
+];
+
+const teaching = [
+  {"date": {"en": "2025–2026", "zh": "2025–2026", "zh-cn": "2025–2026"}, "title": {"en": "The Uniqueness of Human Beings in the Age of AI, National Taiwan University", "zh": "《AI時代人類的獨特性》課程，國立臺灣大學", "zh-cn": "《AI时代人类的独特性》课程，台湾大学"}, "text": {"en": "Teaching assistant. Helped design course content and in-class activities, developed the course website, and assisted in recording online course materials.", "zh": "助教，參與設計課程內容與課堂活動，開發課程網站，並協助錄製線上課程資料。", "zh-cn": "助教，参与设计课程内容与课堂活动，开发课程网站，并协助录制在线课程资料。"}},
+  {"date": {"en": "2025–2026", "zh": "2025–2026", "zh-cn": "2025–2026"}, "title": {"en": "AI and Religion, National Taiwan University", "zh": "《AI與宗教》課程，國立臺灣大學", "zh-cn": "《AI与宗教》课程，台湾大学"}, "text": {"en": "Teaching assistant. Lectured on the risks and benefits of artificial intelligence and led students in positive-psychology exercises centered on exploring meaning in life.", "zh": "助教，講授人工智慧的風險與益處，並帶領學生進行以探尋生命意義為核心的正向心理學練習。", "zh-cn": "助教，讲授人工智能的风险与益处，并带领学生进行以探寻生命意义为核心的积极心理学练习。"}},
+  {"date": {"en": "2026", "zh": "2026", "zh-cn": "2026"}, "title": {"en": "Learning to Love psychology workshop, Selangor Chinese Assembly Hall, Malaysia", "zh": "《愛的學習》心理學工作坊，馬來西亞隆雪華堂", "zh-cn": "《爱的学习》心理学工作坊，马来西亚隆雪华堂"}, "text": {"en": "Instructor. Combined the psychology of intimate relationships with guided experiential activities to help participants recognize boundaries, needs, and patterns of emotional expression in relationships. Covered by the Malaysian newspaper Nanyang Siang Pau.", "zh": "講師，結合親密關係心理學理論與引導式體驗活動，幫助學員覺察關係中的界線、需求與情感表達模式；活動獲馬來西亞《南洋商報》報導。", "zh-cn": "讲师，结合亲密关系心理学理论与引导式体验活动，帮助学员觉察关系中的界线、需求与情感表达模式；活动获马来西亚《南洋商报》报道。"}},
+  {"date": {"en": "2025", "zh": "2025", "zh-cn": "2025"}, "title": {"en": "Psychological Resilience in Chinese Cultural Contexts, course for young people in Taiwan, Malaysia, and Hong Kong (台灣相信時代發展協會)", "zh": "《華人心理韌性》課程，台灣相信時代發展協會（面向台灣、馬來西亞與香港青年）", "zh-cn": "《华人心理韧性》课程，台湾相信时代发展协会（面向台湾、马来西亚与香港青年）"}, "text": {"en": "Instructor. Drew on positive psychology and mindfulness research, from the perspective of Chinese culture, to teach the theory and practice of coping with stress, regulating emotion, and building resilience.", "zh": "講師，結合正向心理學與正念研究，從華人文化脈絡出發，講授壓力調適、情緒調節與心理韌性培養的理論與實踐方法。", "zh-cn": "讲师，结合正向心理学与正念研究，从华人文化脉络出发，讲授压力调适、情绪调节与心理韧性培养的理论与实践方法。"}},
+  {"date": {"en": "2024–2026", "zh": "2024–2026", "zh-cn": "2024–2026"}, "title": {"en": "Psychology training for the Advanced Coaching Program, Andaction, Taiwan", "zh": "《進階教練課程》心理學培訓，台灣 Andaction 教練組織", "zh-cn": "《进阶教练课程》心理学培训，台湾 Andaction 教练组织"}, "text": {"en": "Instructor. Taught psychological theory and empirical research on motivation, emotion regulation, and effective communication, helping trainees apply them in coaching practice.", "zh": "講師，講授動機、情緒調節與有效溝通等心理學理論及實證研究，協助學員將心理學知識應用於教練實務。", "zh-cn": "讲师，讲授动机、情绪调节与有效沟通等心理学理论及实证研究，协助学员将心理学知识应用于教练实务。"}}
 ];
 
 const awards = [
-  {en:"Professor Kuo-Shu Yang Scholarship, Department of Psychology, National Taiwan University (July 2026)", zh:"楊國樞教授獎學金，國立臺灣大學心理學系（2026年7月）", 'zh-cn':"杨国枢教授奖学金，国立台湾大学心理学系（2026年7月）"},
-  {en:"Professor Chao-Ming Cheng Memorial Scholarship, Department of Psychology, National Taiwan University (June 2026)", zh:"鄭昭明教授紀念獎學金，國立臺灣大學心理學系（2026年6月）", 'zh-cn':"郑昭明教授纪念奖学金，国立台湾大学心理学系（2026年6月）"},
-  {en:"Graduate Student Scholarship, National Taiwan University (2021–2026)", zh:"國立臺灣大學研究生獎學金（2021–2026）", 'zh-cn':"国立台湾大学研究生奖学金（2021–2026）"},
-  {en:"Honorable Mention, 11th NTU Department of Psychology Student Research Poster Competition (2025)", zh:"第11屆國立臺灣大學心理學系學生研究海報競賽榮譽獎（2025）", 'zh-cn':"第11届国立台湾大学心理学系学生研究海报竞赛荣誉奖（2025）"}
+  {"date": "2026", "text": {"en": "Innovation Merit Award, NTU Innovation and Entrepreneurship Competition", "zh": "創新優選獎，國立臺灣大學創新創業競賽", "zh-cn": "创新优选奖，台湾大学创新创业竞赛"}},
+  {"date": "2026", "text": {"en": "Professor Kuo-Shu Yang Scholarship, Department of Psychology, National Taiwan University", "zh": "楊國樞教授獎學金，國立臺灣大學心理學系", "zh-cn": "杨国枢教授奖学金，台湾大学心理学系"}},
+  {"date": "2026", "text": {"en": "Professor Chao-Ming Cheng Memorial Scholarship, Department of Psychology, National Taiwan University", "zh": "鄭昭明教授紀念獎學金，國立臺灣大學心理學系", "zh-cn": "郑昭明教授纪念奖学金，台湾大学心理学系"}},
+  {"date": "2021–2026", "text": {"en": "Graduate Scholarship for Mainland Chinese Students, National Taiwan University", "zh": "陸生研究生獎學金，國立臺灣大學", "zh-cn": "陆生研究生奖学金，台湾大学"}},
+  {"date": "2025", "text": {"en": "Honorable Mention, 11th Student Research Poster Competition, National Taiwan University", "zh": "第十一屆學生研究海報競賽論文佳作獎，國立臺灣大學", "zh-cn": "第十一届学生研究海报竞赛论文佳作奖，台湾大学"}},
+  {"date": "2021", "text": {"en": "Double Major Scholarship, Chung Yuan Christian University", "zh": "雙主修獎學金，中原大學", "zh-cn": "双主修奖学金，中原大学"}},
+  {"date": "2018", "text": {"en": "Holistic Care Award, Chung Yuan Christian University", "zh": "全人關懷獎，中原大學", "zh-cn": "全人关怀奖，中原大学"}},
+  {"date": "2018", "text": {"en": "Service-Learning Award, Youth Development Administration", "zh": "服務學習獎，青年發展署", "zh-cn": "服务学习奖，青年发展署"}}
 ];
 
-const entrepreneurship = [
-  {role:{en:"Co-Founder, PsybyPsy (2020–Present)", zh:"共同創辦人，PsybyPsy（2020–至今）", 'zh-cn':"联合创始人，PsybyPsy（2020–至今）"}, en:"Lead the psychological application and AI-driven system design of a platform that applies behavioral-science and well-being research to the workplace—reducing employee burnout and improving productivity.", zh:"領導一個平台的心理應用和AI驅動系統設計，該平台將行為科學和幸福感研究應用於工作場所，以減少員工倦怠和提高生產力。", 'zh-cn':"领导一个平台的心理应用和AI驱动系统设计，该平台将行为科学和幸福感研究应用于工作场所，以减少员工倦怠和提高生产力。"},
-  {role:{en:"Industry–Academia Collaboration, Delta Electronics (2025)", zh:"產學合作，台達電子（2025）", 'zh-cn':"产学合作，台达电子（2025）"}, en:"Co-developed a conversational AI chatbot, applying psychological principles of human–AI interaction to the product design.", zh:"共同開發對話式AI聊天機器人，將人類–AI互動的心理學原理應用於產品設計。", 'zh-cn':"共同开发对话式AI聊天机器人，将人类–AI互动的心理学原理应用于产品设计。"},
-  {role:{en:"Industry–Academia Collaboration, Cathay Life Insurance (2023–2024)", zh:"產學合作，國泰人壽（2023–2024）", 'zh-cn':"产学合作，国泰人寿（2023–2024）"}, en:"Investigated the psychological mechanisms of insurance marketing to inform customer-centric, behaviorally grounded strategy.", zh:"調查保險營銷的心理機制，以告知以客戶為中心、行為為基礎的策略。", 'zh-cn':"调查保险营销的心理机制，以告知以客户为中心、行为为基础的策略。"},
-  {role:{en:"Teaching Assistant, The Uniqueness of Human Beings in the Age of AI, National Taiwan University (2025–2026)", zh:"教學助理，「AI 時代的人之獨特性」，國立臺灣大學（2025–2026）", 'zh-cn':"教学助理，「AI 时代的人之独特性」，国立台湾大学（2025–2026）"}, en:"Designed course content and in-class activities, developed the course website, and assisted in recording online course materials.", zh:"設計課程內容和課堂活動，開發課程網站，協助錄製線上課程材料。", 'zh-cn':"设计课程内容和课堂活动，开发课程网站，协助录制线上课程材料。"}
-];
-
-const publications = [
-  {id:1, en:{title:"How generative AI reshapes gratitude interventions: Benefits and risks", authors:"Zeng, P.-Y., Chang, K.-Y., Lin, K.-Y., & Yeh, S.-L.", venue:"Computers in Human Behavior: Artificial Humans, 2026"}, zh:{title:"生成式AI如何重塑感恩介入：益處與風險", authors:"曾鵬宇、Chang, K.-Y., Lin, K.-Y., & Yeh, S.-L.", venue:"Computers in Human Behavior: Artificial Humans, 2026"}, 'zh-cn':{title:"生成式AI如何重塑感恩干预：益处与风险", authors:"曾鹏宇、Chang, K.-Y., Lin, K.-Y., & Yeh, S.-L.", venue:"Computers in Human Behavior: Artificial Humans, 2026"}},
-  {id:2, en:{title:"Nurturing well-being through nature-based intervention: The mediating role of mindfulness state", authors:"Zeng, P.-Y., Yeh, M.-S., & Yeh, S.-L.", venue:"Journal of Environmental Psychology, 2026"}, zh:{title:"透過自然介入培養幸福感：正念狀態的中介角色", authors:"曾鵬宇、Yeh, M.-S., & Yeh, S.-L.", venue:"Journal of Environmental Psychology, 2026"}, 'zh-cn':{title:"透过自然干预培养幸福感：正念状态的中介角色", authors:"曾鹏宇、Yeh, M.-S., & Yeh, S.-L.", venue:"Journal of Environmental Psychology, 2026"}},
-  {id:3, en:{title:"Nudging toward long-term gains: Differential impacts of combined nudge strategies across age cohorts", authors:"Zeng, P.-Y., Hsieh, T.-Y., & Yeh, S.-L.", venue:"Journal of Behavioral and Experimental Economics, 2026"}, zh:{title:"輕推朝向長期收益：跨年齡群體組合輕推策略的不同影響", authors:"曾鵬宇、Hsieh, T.-Y., & Yeh, S.-L.", venue:"Journal of Behavioral and Experimental Economics, 2026"}, 'zh-cn':{title:"轻推朝向长期收益：跨年龄群体组合轻推策略的不同影响", authors:"曾鹏宇、Hsieh, T.-Y., & Yeh, S.-L.", venue:"Journal of Behavioral and Experimental Economics, 2026"}},
-  {id:4, en:{title:"Exploring semantic expression disparities in intragenerational and intergenerational communication", authors:"Zeng, P.-Y., & Yeh, S.-L.", venue:"Psychology and Aging, 2025"}, zh:{title:"探索世代內與跨世代溝通中的語義表達差異", authors:"曾鵬宇 & Yeh, S.-L.", venue:"Psychology and Aging, 2025"}, 'zh-cn':{title:"探索世代内与跨世代沟通中的语义表达差异", authors:"曾鹏宇 & Yeh, S.-L.", venue:"Psychology and Aging, 2025"}},
-  {id:5, en:{title:"Embracing momentary focus for elevated happiness: The moderating effects of external motivation and trait mindfulness", authors:"Zeng, P.-Y., & Yeh, S.-L.", venue:"Mindfulness, 2025"}, zh:{title:"擁抱當下專注以提升幸福感：外在動機與特質正念的調節效應", authors:"曾鵬宇 & Yeh, S.-L.", venue:"Mindfulness, 2025"}, 'zh-cn':{title:"拥抱当下专注以提升幸福感：外在动机与特质正念的调节效应", authors:"曾鹏宇 & Yeh, S.-L.", venue:"Mindfulness, 2025"}},
-  {id:6, en:{title:"Fostering intergenerational understanding: Roles of intrapersonal and interpersonal mindfulness in communication", authors:"Zeng, P.-Y., Wu, S.-H., Li, T.-V., & Yeh, S.-L.", venue:"Current Psychology, 2025"}, zh:{title:"培養跨世代理解：個人內正念與人際正念在溝通中的角色", authors:"曾鵬宇、Wu, S.-H., Li, T.-V., & Yeh, S.-L.", venue:"Current Psychology, 2025"}, 'zh-cn':{title:"培养跨世代理解：个人内正念与人际正念在沟通中的角色", authors:"曾鹏宇、Wu, S.-H., Li, T.-V., & Yeh, S.-L.", venue:"Current Psychology, 2025"}},
-  {id:7, en:{title:"Emotional impact on investment and insurance preferences in unit-linked insurance plans", authors:"Zeng, P.-Y., Liu, H.-Y., Chen, L.-Y., & Yeh, S.-L.", venue:"Research Square (Preprint), 2024"}, zh:{title:"情緒對投資型保單中投資與保險偏好的影響", authors:"曾鵬宇、Liu, H.-Y., Chen, L.-Y., & Yeh, S.-L.", venue:"Research Square (Preprint), 2024"}, 'zh-cn':{title:"情绪对投资型保单中投资与保险偏好的影响", authors:"曾鹏宇、Liu, H.-Y., Chen, L.-Y., & Yeh, S.-L.", venue:"Research Square (Preprint), 2024"}},
-  {id:8, en:{title:"Precision nudging: A customer-oriented approach to business applications", authors:"Huang, C.-W., Zeng, P.-Y., & Yeh, S.-L.", venue:"Research in Applied Psychology, 2024"}, zh:{title:"精準輕推：以客戶為導向的商業應用", authors:"黃振維、曾鵬宇、& Yeh, S.-L.", venue:"應用心理研究, 2024"}, 'zh-cn':{title:"精准轻推：以客户为导向的商业应用", authors:"黄振维、曾鹏宇、& Yeh, S.-L.", venue:"应用心理研究, 2024"}},
-  {id:9, en:{title:"Psychological dynamics of unit-linked insurance product decision-making: A cognitive model", authors:"Tsai, C.-C., Chen, L.-Y., Huang, C.-W., Zeng, P.-Y., & Yeh, S.-L.", venue:"Cogent Economics & Finance, 2024"}, zh:{title:"投資型保單決策的心理動態：認知模型", authors:"Tsai, C.-C., Chen, L.-Y., Huang, C.-W., 曾鵬宇, & Yeh, S.-L.", venue:"Cogent Economics & Finance, 2024"}, 'zh-cn':{title:"投资型保单决策的心理动态：认知模型", authors:"Tsai, C.-C., Chen, L.-Y., Huang, C.-W., 曾鹏宇, & Yeh, S.-L.", venue:"Cogent Economics & Finance, 2024"}}
+const service = [
+  {"date": {"en": "2020–Present", "zh": "2020–至今", "zh-cn": "2020–至今"}, "title": {"en": "PsybyPsy, Co-founder", "zh": "心理健身房 PsybyPsy，共同創辦人", "zh-cn": "心理健身房PsybyPsy，联合创始人"}, "text": {"en": "Lead the platform’s psychological content and AI system design, translating doctoral research on focus, mindfulness, and well-being into mindfulness and gratitude interventions, and direct the development of a mental health app. The platform has served more than 5,000 users in Taiwan, mainland China, Hong Kong, and the United States, with the aim of easing burnout and strengthening work engagement.", "zh": "負責平台的心理學內容與AI系統設計，將博士階段關於專注、正念與幸福感的實證研究轉化為正念與感恩介入方案，並主導開發心理健康App，累計服務台灣、中國大陸、香港及美國逾5,000名使用者，以緩解職業倦怠、提升工作投入。", "zh-cn": "负责平台的心理学内容与AI系统设计，将博士阶段关于专注、正念与幸福感的实证研究转化为正念与感恩干预方案，并主导开发心理健康APP，累计服务台湾、中国大陆、香港及美国逾5,000名用户，以缓解职业倦怠、提升工作投入。"}},
+  {"date": {"en": "2023", "zh": "2023", "zh-cn": "2023"}, "title": {"en": "Writing Consultant, Embracing the Pause (《擁抱停頓：焦慮世代，用自己的節奏，實現自我》, 方智出版社)", "zh": "《擁抱停頓：焦慮世代，用自己的節奏，實現自我》（方智出版社），寫作顧問", "zh-cn": "《拥抱停顿：焦虑世代，用自己的节奏，实现自我》（方智出版社），写作顾问"}, "text": {"en": "Psychology research consultant for the book. Turned doctoral research on focus, mindfulness, and well-being into accessible popular psychology, and provided the theoretical and empirical basis for the book’s coaching model and exercises, which help readers aged 20 to 40 recognize anxiety and adjust the pace of their lives.", "zh": "擔任本書心理學研究顧問，將博士階段關於專注、正念與幸福感的實證研究轉化為大眾易於理解的心理學科普內容，為書中的教練模式與練習工具提供心理學理論與實證依據，協助 20 至 40 歲讀者覺察焦慮、調整生活節奏。", "zh-cn": "担任本书心理学研究顾问，将博士阶段关于专注、正念与幸福感的实证研究转化为大众易于理解的心理学科普内容，为书中的教练模式与练习工具提供心理学理论与实证依据，协助 20 至 40 岁读者觉察焦虑、调整生活节奏。"}},
+  {"date": {"en": "2022–2023", "zh": "2022–2023", "zh-cn": "2022–2023"}, "title": {"en": "Mainland Chinese Students Association, National Taiwan University, Department Head", "zh": "國立臺灣大學大陸同學會，部長", "zh-cn": "台湾大学大陆同学会，部长"}, "text": {"en": "Helped organize exchange events that connected mainland Chinese students in Taiwan.", "zh": "協助籌辦多場交流活動，促進在台大陸學生之間的聯結。", "zh-cn": "协助筹办多场交流活动，促进在台大陆学生之间的联结。"}},
+  {"date": {"en": "2017–2018", "zh": "2017–2018", "zh-cn": "2017–2018"}, "title": {"en": "Press Corps, Service-Learning Center, Chung Yuan Christian University, Team Leader", "zh": "中原大學服務學習中心記者團，負責人", "zh-cn": "中原大学服务学习中心记者团，负责人"}, "text": {"en": "Led the student media team in interviewing, editing, and publishing the university’s bimonthly service-learning periodical.", "zh": "帶領學校媒體團隊採訪、審稿並出版校報——服務學習雙月刊。", "zh-cn": "带领学校媒体团队采访、审稿并出版校报——服务学习双月刊。"}},
+  {"date": {"en": "2017–2018", "zh": "2017–2018", "zh-cn": "2017–2018"}, "title": {"en": "“Reporters Never Grow Old: Listening to People with Stories” service-learning project, Project Leader", "zh": "「記者永不老：傾聽，有故事的人」服務學習計畫，負責人", "zh-cn": "“记者永不老：倾听，有故事的人”服务学习项目，负责人"}, "text": {"en": "With students from St. John’s University, shared meals with older adults in the Bengang (Taoyuan) and Tunshan (New Taipei) communities, interviewed them about their lives, and produced a special issue and an exhibition of their stories.", "zh": "與聖約翰科技大學學生赴桃園笨港、新北屯山社區陪伴長者共餐，採訪長者生命故事，出版特刊並進行生命故事策展。", "zh-cn": "与圣约翰科技大学学生赴桃园笨港、新北屯山社区陪伴长者共餐，采访长者生命故事，出版特刊并进行生命故事策展。"}}
 ];
 
 const translations = {
   en: {
+    'phd-focus-label': 'Research focus:',
+    'phd-focus-text': '(1) Positive-psychology interventions: the psychological mechanisms through which mindfulness, gratitude, and nudging promote well-being. (2) Generative AI as a vehicle for psychological intervention: its benefits and risks for well-being.',
+    'bs-thesis-label': 'Undergraduate thesis:',
+    'bs-thesis-text': 'Influence of Emotional Granularity on Emotion Regulation Strategies',
+    'bs-focus-label': 'Research focus:',
+    'bs-focus-text': 'A longitudinal experience-sampling study of how positive emotional granularity relates to the use of emotion regulation strategies; people with higher positive emotional granularity relied less on maladaptive strategies such as expressive suppression.',
+    'bs-advisor-label': 'Advisor:',
+    'bs-advisor-name': 'Hsuan-Fu Chao (then Chair, Department of Psychology)',
+    'pub-note': '* Corresponding author. IF = Journal Impact Factor; CAS = Chinese Academy of Sciences journal ranking (Zone 1 is highest).',
+    'pub-other-label': 'Under Review and Preprint (2)',
+    'projects-title': 'Research Projects',
+    'skills-title': 'Research Methods and Skills',
+    'teaching-title': 'Teaching',
+    'service-title': 'Community Engagement',
     'logo-name': 'Peng-Yu Zeng',
-    'logo-degree': 'Ph.D.',
     'cv-name': 'Peng-Yu Zeng',
-    'cv-degree': 'Ph.D.',
-    'cv-dept': 'Ph.D. in Psychology, National Taiwan University (2026)',
-    'cv-role': 'Co-founder, PSYbyPSY',
+    'cv-dept': 'Ph.D. Candidate in Psychology, National Taiwan University (dissertation defended; all degree requirements completed)',
+    'cv-role': 'Co-founder, PsybyPsy',
     'cv-email-label': 'Email:',
     'cv-phone-label': 'Phone:',
     'cv-site-label': 'Website:',
@@ -2095,23 +2157,22 @@ const translations = {
     'cv-scholar-link': 'View Profile',
     'research-title': 'Research Interests',
     'ri-1': 'Human–AI interaction and digital well-being — generative AI as a vehicle for psychological intervention',
-    'ri-2': 'Well-being interventions — mindfulness and positive-psychology interventions',
-    'ri-3': 'Communication, decision-making, and age differences — age-related differences in communication and decision-making',
+    'ri-2': 'Well-being interventions — mindfulness and gratitude interventions',
+    'ri-3': 'Communication and decision-making — intergenerational communication and nudging across age groups',
     'edu-title': 'Education',
-    'edu-phd-title': 'Ph.D. in Psychology',
-    'edu-phd-uni': 'National Taiwan University, Taipei, Taiwan, 2026',
+    'edu-phd-title': 'Ph.D. Candidate in Psychology (dissertation defended; all degree requirements completed)',
+    'edu-phd-uni': 'National Taiwan University, Taipei, Taiwan, 2021–2026',
     'diss-label': 'Dissertation:',
-    'diss-title-text': 'From Focus to Happiness: Exploring Psychological Mechanisms, Personal Practice, and Interpersonal Influence',
+    'diss-title-text': 'From Present Focus to Well-Being: Exploring Psychological Mechanisms, Personal Practice, and Interpersonal Influence',
     'advisor-label': 'Advisor:',
-    'advisor-name': 'Su-Ling Yeh, Ph.D.',
+    'advisor-name': 'Su-Ling Yeh (Lifetime Distinguished Professor; Dean, College of Science)',
     'edu-bs-title': 'B.S. in Psychology and Chemical Engineering (Double Major)',
-    'edu-bs-uni': 'Chung Yuan Christian University, Taoyuan, Taiwan, 2021',
+    'edu-bs-uni': 'Chung Yuan Christian University, Taoyuan, Taiwan, 2016–2021',
     'pub-title': 'Publications',
-    'pub-journal-label': 'Peer-Reviewed Journal Articles (9)',
+    'pub-journal-label': 'Peer-Reviewed Journal Articles (8)',
     'pub-conf-label': 'Conference Paper (1)',
     'conf-pres-title': 'Conference Presentations',
-    'awards-title': 'Grants, Fellowships, and Awards',
-    'entrepreneurship-title': 'Research Translation & Entrepreneurship',
+    'awards-title': 'Scholarships and Awards',
     'page-title': 'Peng-Yu Zeng — CV & Doctoral Dissertation',
     'diss-subtitle': 'Department of Psychology, National Taiwan University · Doctoral Dissertation',
     'diss-title-1': 'From',
@@ -2135,36 +2196,47 @@ const translations = {
     'abs-3': 'Together, these studies identify the factors that shape focus and happiness at a theoretical level, and offer concrete implications for cultivating well-being — our own and other people\'s — in practice.'
   },
   zh: {
+    'phd-focus-label': '研究主線：',
+    'phd-focus-text': '一是正向心理學介入，探討正念、感恩與助推策略促進幸福感的心理機制；二是生成式人工智慧作為心理介入載體，考察其對幸福感的效益與風險。',
+    'bs-thesis-label': '大學專題論文：',
+    'bs-thesis-text': '情緒粒度對情緒調節策略的影響',
+    'bs-focus-label': '研究主線：',
+    'bs-focus-text': '採用縱貫經驗取樣法，考察正向情緒粒度與情緒調節策略使用的關聯，發現正向情緒粒度越高者越少使用表達抑制等適應不良的策略。',
+    'bs-advisor-label': '指導教授：',
+    'bs-advisor-name': '趙軒甫（時任心理學系主任）',
+    'pub-note': '* 通訊作者',
+    'pub-other-label': '審查中論文與預印本（2 篇）',
+    'projects-title': '參與研究計畫',
+    'skills-title': '研究方法與技能',
+    'teaching-title': '教學經歷',
+    'service-title': '社會活動',
     'logo-name': '曾鵬宇',
-    'logo-degree': '博士',
     'cv-name': '曾鵬宇',
-    'cv-degree': '博士',
-    'cv-dept': '國立臺灣大學心理學系 博士（2026）',
-    'cv-role': 'PSYbyPSY 共同創辦人',
+    'cv-dept': '國立臺灣大學心理學系 博士候選人（已通過論文口試並滿足畢業要求）',
+    'cv-role': '心理健身房 PsybyPsy 共同創辦人',
     'cv-email-label': '電子郵件：',
     'cv-phone-label': '電話：',
     'cv-site-label': '網站：',
     'cv-scholar-label': 'Google Scholar：',
     'cv-scholar-link': '查看個人檔案',
-    'research-title': '研究興趣',
-    'ri-1': '人類與 AI 互動及數位福祉——生成式 AI 作為心理介入工具',
-    'ri-2': '幸福感介入——正念與正向心理學介入',
-    'ri-3': '溝通、決策制定與年齡差異——不同年齡層的溝通與決策差異',
+    'research-title': '研究方向',
+    'ri-1': '人機互動與數位幸福感——以生成式人工智慧作為心理介入的載體',
+    'ri-2': '幸福感介入——正念介入與感恩介入',
+    'ri-3': '溝通、決策歷程——代間溝通與跨年齡助推',
     'edu-title': '教育背景',
-    'edu-phd-title': '心理學博士',
-    'edu-phd-uni': '國立臺灣大學，台北，台灣，2026',
-    'diss-label': '論文題目：',
-    'diss-title-text': '從專注到幸福：心理機制、個人實踐與人際影響力的探討',
+    'edu-phd-title': '心理學博士候選人（已通過博士學位論文口試並完成全部畢業要求）',
+    'edu-phd-uni': '國立臺灣大學，2021–2026',
+    'diss-label': '博士論文：',
+    'diss-title-text': '從專注到幸福：心理機制、個人實踐、人際影響力的探討',
     'advisor-label': '指導教授：',
-    'advisor-name': '葉素玲 教授',
-    'edu-bs-title': '心理學與化學工程雙學位學士',
-    'edu-bs-uni': '中原大學，桃園，台灣，2021',
-    'pub-title': '學術發表',
-    'pub-journal-label': '同儕審查期刊論文（9 篇）',
+    'advisor-name': '葉素玲（終身特聘教授、理學院院長）',
+    'edu-bs-title': '學士學位，心理學與化學工程（雙主修）',
+    'edu-bs-uni': '中原大學（台灣桃園），2016–2021',
+    'pub-title': '學術論文',
+    'pub-journal-label': '同儕審查期刊論文（8 篇）',
     'pub-conf-label': '會議論文（1 篇）',
-    'conf-pres-title': '會議演講',
-    'awards-title': '獎助金、研究獎與獎項',
-    'entrepreneurship-title': '研究轉譯與創業',
+    'conf-pres-title': '學術會議報告',
+    'awards-title': '獎學金與榮譽',
     'page-title': '曾鵬宇 — 履歷與博士論文',
     'diss-subtitle': '國立臺灣大學心理學系暨研究所·博士論文',
     'diss-title-1': '從',
@@ -2188,36 +2260,47 @@ const translations = {
     'abs-3': '本論文不僅從理論層次揭示影響專注與幸福感的各種因素，亦在實踐層次為提升自身與他人福祉提供具體啟示。'
   },
   'zh-cn': {
+    'phd-focus-label': '研究主线：',
+    'phd-focus-text': '一是正向心理学干预，探讨正念、感恩与助推策略促进幸福感的心理机制；二是生成式人工智能作为心理干预载体，考察其对幸福感的效益与风险。',
+    'bs-thesis-label': '本科专题论文：',
+    'bs-thesis-text': '情绪粒度对情绪调节策略的影响',
+    'bs-focus-label': '研究主线：',
+    'bs-focus-text': '采用纵向经验取样法，考察正向情绪粒度与情绪调节策略使用的关联，发现正向情绪粒度越高者越少使用表达抑制等适应不良的策略。',
+    'bs-advisor-label': '指导教授：',
+    'bs-advisor-name': '赵轩甫（时任心理学系主任）',
+    'pub-note': '* 通讯作者',
+    'pub-other-label': '审稿中论文与预印本（2 篇）',
+    'projects-title': '参与科研项目',
+    'skills-title': '研究方法与技能',
+    'teaching-title': '教学经历',
+    'service-title': '社会活动',
     'logo-name': '曾鹏宇',
-    'logo-degree': '博士',
     'cv-name': '曾鹏宇',
-    'cv-degree': '博士',
-    'cv-dept': '国立台湾大学心理学系 博士（2026）',
-    'cv-role': 'PSYbyPSY 联合创始人',
+    'cv-dept': '台湾大学心理学系 博士候选人（已通过论文答辩并满足毕业要求）',
+    'cv-role': '心理健身房PsybyPsy 联合创始人',
     'cv-email-label': '电子邮件：',
     'cv-phone-label': '电话：',
     'cv-site-label': '网站：',
     'cv-scholar-label': 'Google Scholar：',
     'cv-scholar-link': '查看个人档案',
-    'research-title': '研究兴趣',
-    'ri-1': '人类与 AI 互动及数字福祉——生成式 AI 作为心理干预工具',
-    'ri-2': '幸福感干预——正念与正向心理学干预',
-    'ri-3': '沟通、决策制定与年龄差异——不同年龄层的沟通与决策差异',
+    'research-title': '研究方向',
+    'ri-1': '人机交互与数字幸福感——以生成式人工智能作为心理干预的载体',
+    'ri-2': '幸福感干预——正念干预与感恩干预',
+    'ri-3': '沟通、决策历程——代际沟通与跨年龄助推',
     'edu-title': '教育背景',
-    'edu-phd-title': '心理学博士',
-    'edu-phd-uni': '国立台湾大学，台北，台湾，2026',
-    'diss-label': '论文题目：',
-    'diss-title-text': '从专注到幸福：心理机制、个人实践与人际影响力的探讨',
-    'advisor-label': '指导教授：',
-    'advisor-name': '叶素玲 教授',
-    'edu-bs-title': '心理学与化学工程双学位学士',
-    'edu-bs-uni': '中原大学，桃园，台湾，2021',
-    'pub-title': '学术发表',
-    'pub-journal-label': '同行评审期刊论文（9 篇）',
+    'edu-phd-title': '心理学博士候选人（已通过博士学位论文答辩并完成全部毕业要求）',
+    'edu-phd-uni': '台湾大学，2021–2026',
+    'diss-label': '博士论文：',
+    'diss-title-text': '从专注到幸福：心理机制、个人实践、人际影响力的探讨',
+    'advisor-label': '导师：',
+    'advisor-name': '叶素玲（终身特聘教授、理学院院长）',
+    'edu-bs-title': '学士学位，心理学与化学工程（双主修）',
+    'edu-bs-uni': '中原大学（台湾桃园），2016–2021',
+    'pub-title': '学术论文',
+    'pub-journal-label': '同行评审期刊论文（8 篇）',
     'pub-conf-label': '会议论文（1 篇）',
-    'conf-pres-title': '会议演讲',
-    'awards-title': '奖助金、研究奖与奖项',
-    'entrepreneurship-title': '研究转译与创业',
+    'conf-pres-title': '学术会议报告',
+    'awards-title': '奖学金与荣誉',
     'page-title': '曾鹏宇 — 履历与博士论文',
     'diss-subtitle': '国立台湾大学心理学系暨研究所·博士论文',
     'diss-title-1': '从',
@@ -2266,53 +2349,67 @@ function setLanguage(lang) {
   renderPublications();
   renderConferencePresentations();
   renderAwards();
-  renderEntrepreneurship();
+  renderEntries('projects-list', projects);
+  renderSkills();
+  renderEntries('teaching-list', teaching);
+  renderEntries('service-list', service);
   document.querySelectorAll('.diss-content').forEach(b => {
     b.classList.toggle('active', b.dataset.dissLang === lang);
   });
   closeLangMenu();
 }
 
-function renderPublications() {
-  const list = document.getElementById('publications-list');
-  // Publications are always shown in English (academic citation convention);
-  // the author's own name is bolded.
-  list.innerHTML = publications.map(pub => {
-    const content = pub.en;
-    const authors = content.authors.replace('Zeng, P.-Y.', '<b>Zeng, P.-Y.</b>');
+const pick = o => o[currentLang] || o.en;
+const boldName = a => a.replace('Zeng, P.-Y.', '<b>Zeng, P.-Y.</b>');
+
+// Publications are always shown in English (academic citation convention);
+// the author's own name is bolded.
+function renderPapers(listId, papers) {
+  const pdfLabel = pick({en:'Read PDF', zh:'閱讀 PDF', 'zh-cn':'阅读 PDF'});
+  document.getElementById(listId).innerHTML = papers.map(pub => {
+    const pdf = pub.pdf ? `<a class="btn-pdf" data-local-pdf href="viewer.html?file=${pub.pdf}&title=${encodeURIComponent(pub.pdfTitle)}">${pdfLabel}</a>` : '';
+    const doi = pub.doi ? `<a class="doi" href="https://doi.org/${pub.doi}" target="_blank" rel="noopener">doi.org/${pub.doi}</a>` : '';
     return `
       <div class="pub-item">
-        <div class="pub-title">${content.title}</div>
-        <div class="pub-authors">${authors}</div>
-        <div class="pub-venue">${content.venue}</div>
+        <div class="pub-title">${pub.title}</div>
+        <div class="pub-authors">${boldName(pub.authors)}</div>
+        <div class="pub-venue">${pub.venue}</div>
+        ${pub.index ? `<div class="pub-index">${pick(pub.index)}</div>` : ''}
+        ${pdf || doi ? `<div class="pub-actions">${pdf}${doi}</div>` : ''}
       </div>
     `;
   }).join('');
 }
 
+function renderPublications() {
+  renderPapers('publications-list', journalArticles);
+  renderPapers('conference-papers-list', conferencePapers);
+  renderPapers('other-papers-list', otherPapers);
+}
+
 function renderConferencePresentations() {
-  const list = document.getElementById('conference-presentations-list');
-  list.innerHTML = conferencePresentations.map(pres => {
-    const text = pres[currentLang] || pres.zh || pres.en;
-    return `<div class="cv-entry"><div class="cv-entry-desc">• ${text}</div></div>`;
-  }).join('');
+  document.getElementById('conference-presentations-list').innerHTML = conferencePresentations.map(p =>
+    `<div class="cv-entry cv-line"><div class="cv-entry-desc">${boldName(p.authors)} <i>${p.title}</i>. ${p.venue}</div></div>`
+  ).join('');
+}
+
+function renderEntries(listId, entries) {
+  document.getElementById(listId).innerHTML = entries.map(e =>
+    `<div class="cv-entry"><div class="cv-entry-head"><div class="cv-entry-title">${pick(e.title)}</div><div class="cv-entry-date">${pick(e.date)}</div></div><div class="cv-entry-desc">${pick(e.text)}</div></div>`
+  ).join('');
+}
+
+function renderSkills() {
+  const colon = currentLang === 'en' ? ': ' : '：';
+  document.getElementById('skills-list').innerHTML = skills.map(k =>
+    `<div class="cv-entry cv-line"><div class="cv-entry-desc"><strong>${pick(k.label)}${colon}</strong>${pick(k.text)}</div></div>`
+  ).join('');
 }
 
 function renderAwards() {
-  const list = document.getElementById('awards-list');
-  list.innerHTML = awards.map(award => {
-    const text = award[currentLang] || award.zh || award.en;
-    return `<div class="cv-entry"><div class="cv-entry-desc">• ${text}</div></div>`;
-  }).join('');
-}
-
-function renderEntrepreneurship() {
-  const list = document.getElementById('entrepreneurship-list');
-  list.innerHTML = entrepreneurship.map(item => {
-    const text = item[currentLang] || item.zh || item.en;
-    const role = item.role[currentLang] || item.role.zh || item.role.en;
-    return `<div class="cv-entry"><div class="cv-entry-title">${role}</div><div class="cv-entry-desc">${text}</div></div>`;
-  }).join('');
+  document.getElementById('awards-list').innerHTML = awards.map(a =>
+    `<div class="cv-entry cv-line cv-entry-head"><div class="cv-entry-desc">${pick(a.text)}</div><div class="cv-entry-date">${a.date}</div></div>`
+  ).join('');
 }
 
 function openLangMenu() {
